@@ -20,15 +20,21 @@ async function call(m,p){
 }
 function on(ev,fn){try{Otzaria.on(ev,fn)}catch(e){}}
 function themeReady(){document.documentElement.classList.remove('pending')}
+var themeFallbackTimer=null;
 function applyTheme(th){
   if(!th||!th.colorScheme)return;
+  if(themeFallbackTimer){clearTimeout(themeFallbackTimer);themeFallbackTimer=null}
   var cs=th.colorScheme,r=document.documentElement.style;
   for(var k in cs){if(typeof cs[k]==='string')r.setProperty('--'+k,cs[k])}
   themeReady();
 }
-/* מבקשים את ערכת הצבעים מיד, לפני plugin.boot, והדף נשאר מוסתר עד שמתקבלת (עם גיבוי של שנייה וחצי) */
-setTimeout(themeReady,1500);
-try{Promise.resolve(Otzaria.call('app.getTheme')).then(function(r){if(r&&r.success!==false&&r.data)applyTheme(r.data)}).catch(function(){})}catch(e){}
+/* מסתירים את הדף עד לקבלת ערכת הצבעים מאוצריא. אם הקריאה נכשלת או מתעכבת, מציגים צבעי ברירת מחדל אחרי 5 שניות. */
+themeFallbackTimer=setTimeout(function(){themeFallbackTimer=null;themeReady()},5000);
+function finishThemeRequest(r){
+  if(r&&r.success!==false&&r.data)applyTheme(r.data);
+  else if(themeFallbackTimer){clearTimeout(themeFallbackTimer);themeFallbackTimer=null;themeReady()}
+}
+try{Promise.resolve(Otzaria.call('app.getTheme')).then(finishThemeRequest).catch(function(){if(themeFallbackTimer){clearTimeout(themeFallbackTimer);themeFallbackTimer=null;themeReady()}})}catch(e){if(themeFallbackTimer){clearTimeout(themeFallbackTimer);themeFallbackTimer=null;themeReady()}}
 
 /* ---------- helpers ---------- */
 function newId(){return Math.floor(Math.random()*2000000000)+1}
