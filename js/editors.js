@@ -2,7 +2,7 @@
 var composerItem=null,composerDue=null,composerLabels=[],syncComposerRem,drawComposerLab;
 function openComposer(){$('composer').classList.add('open')}
 function closeComposer(){
-  if(!storageReady&&(rtGet($('cText')).trim()||$('cTitle').value.trim())){
+  if(!storageReady&&(rtGet($('cText')).trim()||$('cTitle').value.trim()||composerDue||composerLabels.length)) {
     setState('הפתק עדיין לא נשמר — ממתין לטעינת הנתונים',true);
     toast('אי אפשר לסגור את הפתק לפני שהנתונים נטענים. הטיוטה נשארה פתוחה.',{err:true});
     return;
