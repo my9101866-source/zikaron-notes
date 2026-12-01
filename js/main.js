@@ -149,6 +149,7 @@ async function bootPlugin(p){
       toast(message,{err:true,action:'נסה שוב',onAction:function(){bootPlugin(p)}});
       return;
     }
+    if(rtGet($('cText')).trim()||$('cTitle').value.trim())composerInput();
     booted=true;render();tick();notifStatus();
     setState(items.length?'כל השינויים נשמרו':'');
     // reschedule reminders that were never confirmed as scheduled (older versions, earlier failures)
