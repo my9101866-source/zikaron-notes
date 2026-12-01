@@ -56,4 +56,41 @@ function openMenu(btn,it){
   if(it.due){var c=el('button',null,'הסר תזכורת');c.type='button';c.onclick=function(){closeMenu();setDue(it,null)};m.appendChild(c)}
   m.hidden=false;placePop(m,btn);m.firstChild.focus();
 }
+
 function closeMenu(){$('menu').hidden=true}
+
+/* ---------- reminder picker directly from a closed note card ---------- */
+var cardReminderPop=null;
+function closeCardReminderPicker(){
+  if(cardReminderPop){cardReminderPop.remove();cardReminderPop=null}
+}
+function openCardReminderPicker(btn,it){
+  closeMenu();closeCardReminderPicker();
+  var pop=el('div','pop reminder-pop');
+  pop.setAttribute('role','dialog');pop.setAttribute('aria-label','בחירת תאריך ושעה לתזכורת');
+  var picker=makeDateTimePicker(function(d){
+    if(setDue(it,d))closeCardReminderPicker();
+  });
+  picker.set(it.due?new Date(it.due):null);
+  pop.appendChild(picker.el);
+  var quick=el('div','reminder-quick');
+  [['בעוד 10 דקות',10],['בעוד שעה',60],['מחר ב-8:00','tomorrow'],['בעוד שבוע','week']].forEach(function(o){
+    var b=el('button',null,o[0]);b.type='button';
+    b.onclick=function(){if(setDue(it,when(o[1])))closeCardReminderPicker()};
+    quick.appendChild(b);
+  });
+  pop.appendChild(quick);
+  if(it.due){
+    var clear=el('button','txt reminder-clear','הסר תזכורת');clear.type='button';
+    clear.onclick=function(){if(setDue(it,null))closeCardReminderPicker()};
+    pop.appendChild(clear);
+  }
+  pop.addEventListener('mousedown',function(e){e.stopPropagation()});
+  document.body.appendChild(pop);cardReminderPop=pop;placePop(pop,btn);
+  var first=pop.querySelector('.dtp-d.sel');if(first)first.focus();
+}
+document.addEventListener('mousedown',function(e){
+  if(cardReminderPop&&!cardReminderPop.contains(e.target)&&!(e.target.closest&&e.target.closest('.ib')))closeCardReminderPicker();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cardReminderPop)closeCardReminderPicker()});
+
