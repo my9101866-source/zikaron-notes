@@ -51,7 +51,7 @@ function makeDateTimePicker(onApply){
   root.appendChild(head);root.appendChild(grid);root.appendChild(tm);root.appendChild(ok);
   function set(d){
     var b;
-    if(d)b=new Date(d);else{b=new Date(Date.now()+3600e3);b.setMinutes(Math.ceil(b.getMinutes()/5)*5,0,0)}
+    if(d)b=new Date(d);else{b=new Date();b.setSeconds(0,0);b.setMinutes(b.getMinutes()+1)}
     sel={y:b.getFullYear(),m:b.getMonth(),d:b.getDate()};vy=sel.y;vm=sel.m;H.set(b.getHours());M.set(b.getMinutes());draw();
   }
   set(null);
