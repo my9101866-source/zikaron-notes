@@ -149,9 +149,9 @@ async function bootPlugin(p){
       toast(message,{err:true,action:'נסה שוב',onAction:function(){bootPlugin(p)}});
       return;
     }
-    if(rtGet($('cText')).trim()||$('cTitle').value.trim())composerInput();
     booted=true;render();tick();notifStatus();
     setState(items.length?'כל השינויים נשמרו':'');
+    if(rtGet($('cText')).trim()||$('cTitle').value.trim())composerInput();
     // reschedule reminders that were never confirmed as scheduled (older versions, earlier failures)
     items.forEach(function(it){if(!it.done&&it.due&&Date.parse(it.due)>Date.now()&&it.notifOk!==true)syncNotif(it)});
     if(pendingNew){var pn=pendingNew;pendingNew=null;startNoteFromReader(pn)}
