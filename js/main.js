@@ -131,7 +131,10 @@ on('reader.context_menu_item_clicked',function(d){
 
 on('theme.changed',applyTheme);
 on('plugin.suspended',function(){flush()});
-on('plugin.resumed',function(){tick();pullStored().then(function(){render()})});
+on('plugin.resumed',function(){
+  if(!booted){bootPlugin(null);return}
+  tick();pullStored().then(function(){if(booted)render()})
+});
 var bootRunning=false,bootIntervalsStarted=false;
 async function bootPlugin(p){
   if(bootRunning||booted)return;
