@@ -1,0 +1,46 @@
+{
+  "id": "zikaron-notes",
+  "name": "פתקים ותזכורות",
+  "author": "יהודי צדיקY",
+  "version": "1.2.3",
+  "stability": "stable",
+  "description": "פתקים בסגנון Keep עם תוויות, שמירה אוטומטית, תזכורות בזמן קבוע, ופתק חדש בלחיצה ימנית מתוך הספר.",
+  "homepage": "https://github.com/my9101866-source/zikaron-notes",
+  "entrypoint": "index.html",
+  "minAppVersion": "0.9.98.2",
+  "permissions": [
+    "notifications.system",
+    "fs.user_files.write",
+    "navigation.write",
+    "app.open_url",
+    "reader.open",
+    "app.startup_contributions",
+    "reader.context_menu",
+    "events.subscribe:theme.changed"
+  ],
+  "contributes": {
+    "toolTab": {
+      "iconName": "task_list_square_24_regular"
+    },
+    "startup": {
+      "contextMenuItems": [
+        {
+          "id": "new-note",
+          "title": "פתק חדש",
+          "icon": "note_add_24_regular",
+          "contexts": [
+            "reader-book",
+            "reader-selection",
+            "reader-page-shape-selection",
+            "reader-pdf",
+            "reader-pdf-selection",
+            "reader-commentary",
+            "reader-commentary-selection"
+          ],
+          "openPlugin": true,
+          "param": "new-note"
+        }
+      ]
+    }
+  }
+}

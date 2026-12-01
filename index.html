@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פתקים ותזכורות</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h4"/></svg></span><h1>פתקים ותזכורות</h1></div>
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="חיפוש בפתקים" aria-label="חיפוש בפתקים" autocomplete="off"></label>
+  <div id="state" class="state" role="status"></div>
+</header>
+
+<section id="composer" class="composer" aria-label="פתק חדש">
+  <input id="cTitle" class="ttl" type="text" placeholder="כותרת" aria-label="כותרת הפתק" autocomplete="off">
+  <div id="cText" class="rt" role="textbox" aria-multiline="true" aria-label="תוכן הפתק" data-ph="כתוב פתק…"></div>
+  <div class="more">
+    <div id="cLab" class="row labrow"></div>
+    <div class="edtools" role="toolbar" aria-label="הוספה לפתק">
+      <button type="button" id="cLinkAdd" class="tool"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:4px"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>הוסף קישור</button>
+      <span id="cLabBtn" class="row"></span>
+      <span id="cRemBtn" class="row"></span>
+    </div>
+    <div id="cRem"></div>
+    <div class="foot"><span class="hint">נשמר אוטומטית תוך כדי כתיבה</span><button id="cClose" type="button" class="txt">סגור</button></div>
+  </div>
+</section>
+
+<div id="lbar" class="lbar" role="toolbar" aria-label="סינון לפי תוויות" hidden></div>
+
+<section id="ring" class="ring" hidden aria-live="assertive"></section>
+
+<div class="sec" id="secOpen">פתקים</div>
+<div id="grid" class="grid"></div>
+
+<details id="doneWrap">
+  <summary class="sec" id="secDone">הושלמו</summary>
+  <div id="gridDone" class="grid"></div>
+</details>
+
+<nav class="tools" aria-label="כלים">
+  <button id="export" type="button" class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>יצוא לוורד</button>
+  <button id="nOpen" type="button" class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 003.4 0"/></svg>התראות</button>
+  <button id="lMan" type="button" class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>ניהול תוויות</button>
+</nav>
+<p class="hint" style="text-align:center">שים לב: הסרת התוסף מוחקת את כל הפתקים. כדי לשמור אותם — ייצא לוורד לפני כן.</p>
+</main>
+
+<div id="menu" class="pop menu" role="menu" hidden></div>
+<div id="lp" class="pop" hidden></div>
+
+<dialog id="ed" aria-label="עריכת פתק">
+  <input id="eTitle" class="ttl" type="text" placeholder="כותרת" aria-label="כותרת הפתק" autocomplete="off">
+  <div id="eText" class="rt" role="textbox" aria-multiline="true" aria-label="תוכן הפתק" data-ph="כתוב פתק…"></div>
+  <div id="eLab" class="row labrow"></div>
+  <div id="eRem"></div>
+  <div class="edtools" role="toolbar" aria-label="הוספה לפתק">
+    <button type="button" id="eLinkAdd" class="tool"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:4px"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>הוסף קישור</button>
+    <span id="eLabBtn" class="row"></span>
+    <span id="eRemBtn" class="row"></span>
+  </div>
+  <div class="foot" style="margin-top:10px">
+    <div class="row"><button id="eDone" type="button"></button><button id="eDel" type="button">מחק</button></div>
+    <div class="row"><span id="eInfo" class="hint"></span><button id="eClose" type="button" class="main">סגור</button></div>
+  </div>
+</dialog>
+
+<div id="selbar" class="selbar" hidden role="toolbar" aria-label="פעולות על הטקסט המסומן">
+  <div id="sbMain" class="sbrow">
+    <button type="button" id="sbCopy" title="העתק" aria-label="העתק"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H6a2 2 0 00-2 2v11a1 1 0 001 1h3"/></svg></button>
+    <button type="button" id="sbLinkBtn" title="הוסף קישור לטקסט" aria-label="הוסף קישור לטקסט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></button>
+    <button type="button" id="sbSearch" title="פתח בחיפוש" aria-label="פתח בחיפוש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+    <button type="button" id="sbDetect" title="פתח באיתור מקורות" aria-label="פתח באיתור מקורות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 016.5 3H19v15H6.5A1.5 1.5 0 005 19.5z"/><path d="M5 19.5A1.5 1.5 0 006.5 21H19v-3"/><circle cx="12" cy="9.5" r="2.7"/><path d="M14 11.5l2.2 2.2"/></svg><span>איתור</span></button>
+  </div>
+  <div id="sbPick" class="sbrow" hidden>
+    <span class="sbl">איתור:</span>
+    <button type="button" id="sbWithT" class="pill">כולל כותרת</button>
+    <button type="button" id="sbNoT" class="pill">בלי כותרת</button>
+  </div>
+</div>
+
+<div id="lkpop" class="selbar lkpop" hidden role="toolbar" aria-label="פעולות על הקישור">
+  <div class="sbrow">
+    <span class="sbl" id="lkShow"></span>
+    <a id="lkOpenA" class="pill" href="#" title="פתח את הקישור">פתח</a>
+    <button type="button" id="lkEdit" class="pill">עריכה</button>
+    <button type="button" id="lkDel" class="pill txt">הסר קישור</button>
+  </div>
+</div>
+
+<dialog id="lk" class="lkd" aria-label="קישור">
+  <h2 id="lkTitle">הוספת קישור</h2>
+  <label for="lkText">טקסט להצגה</label>
+  <input id="lkText" type="text" autocomplete="off">
+  <label for="lkUrl">כתובת</label>
+  <input id="lkUrl" type="text" dir="ltr" placeholder="https://… או otzaria://…" autocomplete="off">
+  <div class="foot" style="margin-top:14px">
+    <button id="lkRemove" type="button" class="txt">הסר קישור</button>
+    <div class="row"><button id="lkNo" type="button">ביטול</button><button id="lkOk" type="button" class="main">אישור</button></div>
+  </div>
+</dialog>
+
+<dialog id="cf" aria-label="אישור מחיקה">
+  <p id="cfMsg"></p>
+  <div class="row" style="justify-content:flex-end"><button id="cfNo" type="button" class="main">ביטול</button><button id="cfYes" type="button" class="danger">מחק</button></div>
+  <p class="hint nav">ברירת המחדל: ביטול. החיצים ← → מחליפים בין הכפתורים, ו-Enter מאשר את הכפתור המסומן.</p>
+</dialog>
+
+<dialog id="lm" aria-label="ניהול תוויות">
+  <h2>ניהול תוויות</h2>
+  <div id="lmList"></div>
+  <div class="lmrow"><input id="lmNew" type="text" maxlength="30" placeholder="תווית חדשה" aria-label="שם תווית חדשה" autocomplete="off"><button id="lmAdd" type="button">הוסף</button></div>
+  <div class="foot" style="justify-content:flex-end;margin-top:10px"><button id="lmClose" type="button" class="main">סגור</button></div>
+</dialog>
+
+<dialog id="nd" aria-label="התראות">
+  <h2>התראות</h2>
+  <p id="nStatus" class="hint">בודק…</p>
+  <div class="row"><button id="nTest" type="button" class="main">שלח התראת בדיקה</button></div>
+  <p id="nOut" class="hint"></p>
+  <details>
+    <summary>לא מופיעה התראה?</summary>
+    <ul class="tips hint">
+      <li>בהגדרות המכשיר ודא שההתראות של אוצריא מופעלות, ושמצב "נא לא להפריע" (או "ריכוז") כבוי.</li>
+      <li>באנדרואיד: הגדרות ← אפליקציות ← אוצריא ← התראות. כדי שתזכורות יגיעו גם כשהאפליקציה סגורה, בטל את חיסכון הסוללה עבור אוצריא (סוללה ← ללא הגבלה). באנדרואיד 12 ומעלה, אם מוצגת האפשרות "התראות ותזכורות מדויקות", אפשר אותה.</li>
+      <li>ב-Windows: הגדרות ← מערכת ← התראות, ובדוק שאוצריא ברשימה ומופעלת. בהתקנות מסוימות (שלא דרך חנות Microsoft) המערכת עלולה לא להציג התראות של התוכנה בכלל — זו מגבלה של ההתקנה ולא של התוסף.</li>
+      <li>ב-Mac וב-Linux: בהגדרות ההתראות של המערכת ודא שאוצריא מורשית להציג התראות.</li>
+      <li>כשלשונית התוסף פתוחה, התזכורת תופיע גם בתוך אוצריא עם צליל, ותזכורות שפוספסו יוצגו בראש הדף.</li>
+    </ul>
+  </details>
+  <div class="foot" style="justify-content:flex-end;margin-top:10px"><button id="nClose" type="button" class="main">סגור</button></div>
+</dialog>
+<div id="toast" class="toast" hidden></div>
+<script src="js/core.js"></script>
+<script src="js/reminders.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/reminder-picker.js"></script>
+<script src="js/richtext.js"></script>
+<script src="js/editors.js"></script>
+<script src="js/render.js"></script>
+<script src="js/dialogs.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
