@@ -132,16 +132,36 @@ on('reader.context_menu_item_clicked',function(d){
 on('theme.changed',applyTheme);
 on('plugin.suspended',function(){flush()});
 on('plugin.resumed',function(){tick();pullStored().then(function(){render()})});
-on('plugin.boot',async function(p){
-  applyTheme(p&&p.theme);await load();booted=true;render();tick();notifStatus();
-  setState(items.length?'כל השינויים נשמרו':'');
-  // reschedule reminders that were never confirmed as scheduled (older versions, earlier failures)
-  items.forEach(function(it){if(!it.done&&it.due&&Date.parse(it.due)>Date.now()&&it.notifOk!==true)syncNotif(it)});
-  if(pendingNew){var pn=pendingNew;pendingNew=null;startNoteFromReader(pn)}
-  setInterval(function(){if(!document.hidden&&!dirty)pullStored();else renderIfNeeded()},5000);
-  setInterval(tick,10000);
-  setInterval(function(){if(!edItem&&$('menu').hidden&&$('lp').hidden&&!composerItem&&!anyDialogOpen())render()},60000);
-});
+var bootRunning=false,bootIntervalsStarted=false;
+async function bootPlugin(p){
+  if(bootRunning||booted)return;
+  bootRunning=true;
+  applyTheme(p&&p.theme);
+  try{
+    var loaded=await load();
+    if(!loaded){
+      var message='טעינת הפתקים נכשלה'+(storageLoadError&&storageLoadError.message?': '+storageLoadError.message:'')+'. לא בוצעה שמירה.';
+      booted=false;
+      setState('טעינת הפתקים נכשלה — לא בוצעה שמירה',true);
+      toast(message,{err:true,action:'נסה שוב',onAction:function(){bootPlugin(p)}});
+      return;
+    }
+    booted=true;render();tick();notifStatus();
+    setState(items.length?'כל השינויים נשמרו':'');
+    // reschedule reminders that were never confirmed as scheduled (older versions, earlier failures)
+    items.forEach(function(it){if(!it.done&&it.due&&Date.parse(it.due)>Date.now()&&it.notifOk!==true)syncNotif(it)});
+    if(pendingNew){var pn=pendingNew;pendingNew=null;startNoteFromReader(pn)}
+    if(!bootIntervalsStarted){
+      bootIntervalsStarted=true;
+      setInterval(function(){if(!document.hidden&&!dirty)pullStored();else renderIfNeeded()},5000);
+      setInterval(tick,10000);
+      setInterval(function(){if(!edItem&&$('menu').hidden&&$('lp').hidden&&!composerItem&&!anyDialogOpen())render()},60000);
+    }
+  }finally{
+    bootRunning=false;
+  }
+}
+on('plugin.boot',function(p){bootPlugin(p)});
 
 /*DOCXLIB_START*/
 var CRC_T=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
