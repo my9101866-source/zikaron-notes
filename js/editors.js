@@ -90,7 +90,7 @@ function openCardReminderPicker(btn,it){
   var first=pop.querySelector('.dtp-d.sel');if(first)first.focus();
 }
 document.addEventListener('mousedown',function(e){
-  if(cardReminderPop&&!cardReminderPop.contains(e.target)&&!(e.target.closest&&e.target.closest('.ib')))closeCardReminderPicker();
+  if(cardReminderPop&&!cardReminderPop.contains(e.target))closeCardReminderPicker();
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cardReminderPop)closeCardReminderPicker()});
 
