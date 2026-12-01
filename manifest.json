@@ -2,7 +2,7 @@
   "id": "zikaron-notes",
   "name": "פתקים ותזכורות",
   "author": "יהודי צדיקY",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "stability": "stable",
   "description": "פתקים בסגנון Keep עם תוויות, שמירה אוטומטית, תזכורות בזמן קבוע, ופתק חדש בלחיצה ימנית מתוך הספר.",
   "homepage": "https://github.com/my9101866-source/zikaron-notes",
