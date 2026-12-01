@@ -2,6 +2,11 @@
 var composerItem=null,composerDue=null,composerLabels=[],syncComposerRem,drawComposerLab;
 function openComposer(){$('composer').classList.add('open')}
 function closeComposer(){
+  if(!storageReady&&(rtGet($('cText')).trim()||$('cTitle').value.trim())){
+    setState('הפתק עדיין לא נשמר — ממתין לטעינת הנתונים',true);
+    toast('אי אפשר לסגור את הפתק לפני שהנתונים נטענים. הטיוטה נשארה פתוחה.',{err:true});
+    return;
+  }
   if(tabTitled){tabTitled=false;call('ui.setTabInfo',{title:null}).catch(function(){})}
   var it=composerItem;composerItem=null;composerDue=null;composerLabels=[];
   rtSet($('cText'),'');$('cTitle').value='';hideLkPop();$('composer').classList.remove('open');syncComposerRem(true);drawComposerLab();
@@ -10,6 +15,7 @@ function closeComposer(){
 }
 function composerInput(){
   var text=rtGet($('cText')),title=$('cTitle').value;
+  if(!storageReady){if(text.trim()||title.trim())setState('הנתונים עדיין נטענים — הטיוטה לא נשמרה עדיין',true);return;}
   if(!composerItem){
     if(!text.trim()&&!title.trim())return;
     composerItem={id:newId(),title:title,text:text,due:composerDue,labels:composerLabels.slice(),done:false,notifId:null,created:nowIso(),updated:nowIso()};
