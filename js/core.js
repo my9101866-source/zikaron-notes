@@ -114,27 +114,50 @@ function hideToast(){$('toast').hidden=true}
 
 /* ---------- storage (autosave) ---------- */
 var saveTimer=null,saving=Promise.resolve(),dirty=false,needRender=false,pendingNew=null,tabTitled=false;
+var storageReady=false,storageLoadError=null;
 async function load(){
-  var d=null;
-  try{d=await call('storage.get',{key:KEY});items=(d&&d.items)||[]}catch(e){items=[];toast('טעינת הפתקים נכשלה: '+e.message,{err:true})}
-  labelList=(d&&Array.isArray(d.labels))?d.labels.map(normLabel).filter(Boolean):[];
-  deletedList=(d&&Array.isArray(d.deleted))?d.deleted.filter(function(x){return x&&x.id!=null&&x.at}):[];
-  lastSync=(d&&d.lastSync)||null;
-  items.forEach(function(it){
-    if(!it.id)it.id=newId();
-    if(!it.created)it.created=nowIso();
-    if(it.title==null)it.title='';
-    if(!it.updated)it.updated=it.created;
-    if(!Array.isArray(it.labels))it.labels=[];
-  });
+  storageReady=false;storageLoadError=null;
+  try{
+    var d=await call('storage.get',{key:KEY});
+    if(d!=null&&(typeof d!=='object'||Array.isArray(d)))throw new Error('מבנה הנתונים אינו תקין');
+    var nextItems=d&&d.items!=null?d.items:[];
+    var nextLabels=d&&d.labels!=null?d.labels:[];
+    var nextDeleted=d&&d.deleted!=null?d.deleted:[];
+    if(!Array.isArray(nextItems)||!Array.isArray(nextLabels)||!Array.isArray(nextDeleted))throw new Error('מבנה הנתונים אינו תקין');
+    nextItems=nextItems.map(function(it){
+      if(!it||typeof it!=='object'||Array.isArray(it))throw new Error('נמצא פתק במבנה לא תקין');
+      var item={};for(var k in it)item[k]=it[k];
+      if(!item.id)item.id=newId();
+      if(!item.created)item.created=nowIso();
+      if(item.title==null)item.title='';
+      if(!item.updated)item.updated=item.created;
+      if(!Array.isArray(item.labels))item.labels=[];
+      return item;
+    });
+    items=nextItems;
+    labelList=nextLabels.map(normLabel).filter(Boolean);
+    deletedList=nextDeleted.filter(function(x){return x&&x.id!=null&&x.at});
+    lastSync=(d&&d.lastSync)||null;
+    storageReady=true;
+    return true;
+  }catch(e){
+    storageLoadError=e;
+    storageReady=false;
+    return false;
+  }
 }
-function queueSave(){dirty=true;setState('שומר…');clearTimeout(saveTimer);saveTimer=setTimeout(flush,400)}
+function queueSave(){
+  if(!storageReady){setState('הנתונים לא נטענו — השמירה נעצרה',true);return}
+  dirty=true;setState('שומר…');clearTimeout(saveTimer);saveTimer=setTimeout(flush,400)
+}
 function flush(){
   clearTimeout(saveTimer);saveTimer=null;
+  if(!storageReady)return saving;
   if(!dirty)return saving;
   dirty=false;
   saving=saving.then(async function(){
-    try{var cur=await call('storage.get',{key:KEY});if(mergeStored(cur)){needRender=true}}catch(e){}
+    var cur=await call('storage.get',{key:KEY});
+    if(mergeStored(cur))needRender=true;
     var snap=JSON.parse(JSON.stringify(items.filter(function(i){return !isBlank(i)}))),labs=labelList.slice();
     return call('storage.set',{key:KEY,value:{v:4,items:snap,labels:labs,deleted:deletedList.slice(),lastSync:lastSync}});
   }).then(
