@@ -37,46 +37,7 @@
 
 התוסף אינו ניגש לרשת. כל הפתקים נשמרים באחסון המקומי של התוסף.
 
-## מבנה הפרויקט
-
-```
-.
-├── manifest.json          הגדרות התוסף
-├── index.html             מבנה העמוד
-├── css/style.css          עיצוב
-├── js/
-│   ├── core.js            גשר אוצריא, כלי עזר, אחסון ושמירה אוטומטית
-│   ├── reminders.js       התראות מערכת ותזכורות בתוך התוסף
-│   ├── notes.js           פעולות על פתקים ותוויות
-│   ├── reminder-picker.js בורר זמן התזכורת
-│   ├── richtext.js        עורך הטקסט והקישורים
-│   ├── editors.js         תיבת הפתק החדש, חלון העריכה ותפריט הדחייה
-│   ├── render.js          הצגת הפתקים וייצוא
-│   ├── dialogs.js         חלונות, סרגל הבחירה ופתיחה בתוך אוצריא
-│   └── main.js            חיבור האירועים, מיזוג בין מופעים ופתק חדש מהספר
-├── icon/icon.png          אייקון
-└── tools/
-    ├── build.py           בניית קובצי .otzplugin
-    └── unpack.py          פריסת קובץ .otzplugin לקוד מקור
-```
-
-סדר טעינת הקבצים נקבע ב-`index.html`. הקבצים חולקים את אותו מרחב שמות, ולכן אין לשנות את הסדר.
-
-## פיתוח
-
-נדרש Python 3.8 ומעלה.
-
-```bash
-python tools/build.py            # בונה את הגרסה הרגילה לתיקיית dist/
-python tools/build.py --newtab   # בונה גם את גרסת הלשונית החדשה
-```
-
-כדי לבדוק שינוי, בנה קובץ והתקן אותו באוצריא. לפני פרסום יש לעדכן את `version` ב-`manifest.json` ואת [CHANGELOG.md](CHANGELOG.md), ואז ליצור תג בפורמט `v1.2.3`. תהליך GitHub Actions יבנה את הקבצים ויצרף אותם ל-Release.
-
-## תיעוד אוצריא לתוספים
-
-- [Plugin Development](https://github.com/Otzaria/otzaria/wiki/Plugin-Development)
-
+##
 ## רישיון
 
 [MIT](LICENSE)
