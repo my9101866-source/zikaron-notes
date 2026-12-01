@@ -24,7 +24,7 @@ function card(it){
   }
   var a=el('div','acts');
   a.appendChild(iconBtn(it.done?'undo':'check',it.done?'החזר לפעילים':'סמן כבוצע',function(){setDone(it,!it.done)}));
-  if(!it.done)a.appendChild(iconBtn('bell','תזכורת / דחייה',function(b){openMenu(b,it)}));
+  if(!it.done)a.appendChild(iconBtn('bell','בחירת תאריך ושעה לתזכורת',function(b){openCardReminderPicker(b,it)}));
   a.appendChild(iconBtn('trash','מחק',function(){askDelete(it).then(function(ok){if(ok)removeItem(it)})}));
   c.appendChild(a);
   return c;
