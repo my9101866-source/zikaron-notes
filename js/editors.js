@@ -52,7 +52,7 @@ function openMenu(btn,it){
   var opts=[['בעוד 10 דקות',10],['בעוד שעה',60],['מחר ב-8:00','tomorrow'],['בעוד שבוע','week']];
   opts.forEach(function(o){var b=el('button',null,o[0]);b.type='button';b.setAttribute('role','menuitem');
     b.onclick=function(){closeMenu();setDue(it,when(o[1]))};m.appendChild(b)});
-  var pick=el('button',null,'בחירת תאריך ושעה…');pick.type='button';pick.onclick=function(){closeMenu();openEditor(it)};m.appendChild(pick);
+  var pick=el('button',null,'בחירת תאריך ושעה…');pick.type='button';pick.onclick=function(){closeMenu();openCardReminderPicker(btn,it)};m.appendChild(pick);
   if(it.due){var c=el('button',null,'הסר תזכורת');c.type='button';c.onclick=function(){closeMenu();setDue(it,null)};m.appendChild(c)}
   m.hidden=false;placePop(m,btn);m.firstChild.focus();
 }
@@ -73,18 +73,6 @@ function openCardReminderPicker(btn,it){
   });
   picker.set(it.due?new Date(it.due):null);
   pop.appendChild(picker.el);
-  var quick=el('div','reminder-quick');
-  [['בעוד 10 דקות',10],['בעוד שעה',60],['מחר ב-8:00','tomorrow'],['בעוד שבוע','week']].forEach(function(o){
-    var b=el('button',null,o[0]);b.type='button';
-    b.onclick=function(){if(setDue(it,when(o[1])))closeCardReminderPicker()};
-    quick.appendChild(b);
-  });
-  pop.appendChild(quick);
-  if(it.due){
-    var clear=el('button','txt reminder-clear','הסר תזכורת');clear.type='button';
-    clear.onclick=function(){if(setDue(it,null))closeCardReminderPicker()};
-    pop.appendChild(clear);
-  }
   pop.addEventListener('mousedown',function(e){e.stopPropagation()});
   document.body.appendChild(pop);cardReminderPop=pop;placePop(pop,btn);
   var first=pop.querySelector('.dtp-d.sel');if(first)first.focus();
